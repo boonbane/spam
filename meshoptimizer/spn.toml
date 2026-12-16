@@ -1,0 +1,67 @@
+[package]
+name = "meshoptimizer"
+version = "1.3.0"
+author = "zeux"
+maintainer = "tspader"
+define = ["MESHOPTIMIZER_ALLOC_EXPORT"]
+
+[package.upstream]
+url = "https://github.com/zeux/meshoptimizer.git"
+commit = "9e1f07b159d3cb777f1c67ed31fc11fd117986f4"
+
+[options.textures]
+type = "bool"
+default = false
+
+[deps.package]
+basis_universal = { version = "1.50.0", when = { textures = true, os = { not = "wasi" } } }
+libwebp = { version = "1.6.0", when = { textures = true, os = { not = "wasi" } } }
+
+[[lib]]
+name = "meshoptimizer"
+kinds = ["static", "shared"]
+source = ["src/*.cpp"]
+define = [
+  { value = "MESHOPTIMIZER_API=__attribute__((visibility(\"default\")))", when = { os = { not = "windows" } } },
+]
+flags = [{ value = "-fvisibility=hidden", when = { os = { not = "windows" } } }]
+
+[[bin]]
+name = "gltfpack"
+source = [
+  "gltf/animation.cpp",
+  "gltf/encodebasis.cpp",
+  "gltf/encodewebp.cpp",
+  "gltf/fileio.cpp",
+  "gltf/gltfpack.cpp",
+  "gltf/image.cpp",
+  "gltf/json.cpp",
+  "gltf/material.cpp",
+  "gltf/mesh.cpp",
+  "gltf/node.cpp",
+  "gltf/parsegltf.cpp",
+  "gltf/parselib.cpp",
+  "gltf/parseobj.cpp",
+  "gltf/stream.cpp",
+  "gltf/write.cpp",
+]
+define = [
+  { value = "WITH_BASISU", when = { textures = true, os = { not = "wasi" } } },
+  { value = "WITH_LIBWEBP", when = { textures = true, os = { not = "wasi" } } },
+  { value = "WITH_LIBWEBP_BASIS", when = { textures = true, os = { not = "wasi" } } },
+]
+deps = ["meshoptimizer"]
+
+[[test]]
+name = "demo"
+source = ["demo/*.cpp", "tools/objloader.cpp"]
+deps = ["meshoptimizer"]
+
+[profile.default]
+options = { textures = true }
+
+[package.publish]
+include = [
+  { from = "src/meshoptimizer.h" },
+]
+define = ["MESHOPTIMIZER_ALLOC_EXPORT"]
