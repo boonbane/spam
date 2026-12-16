@@ -34,9 +34,7 @@ type = "bool"
 default = false
 define = "MBEDTLS_PSA_P256M_DRIVER_ENABLED"
 
-[[lib]]
-name = "mbedtls"
-kinds = ["static"]
+[config.internal]
 include = [
   "include",
   "library",
@@ -44,6 +42,11 @@ include = [
   { path = "3rdparty/everest/include", when = { everest = true } },
 ]
 define = [{ value = "WIN32_LEAN_AND_MEAN", when = { os = "windows" } }]
+
+[[lib]]
+name = "mbedtls"
+kinds = ["static"]
+use = ["internal"]
 source = [
   "library/debug.c",
   "library/mps_reader.c",
@@ -69,13 +72,7 @@ deps = ["mbedx509"]
 [[lib]]
 name = "mbedx509"
 kinds = ["static"]
-include = [
-  "include",
-  "library",
-  { path = "config", tree = "manifest" },
-  { path = "3rdparty/everest/include", when = { everest = true } },
-]
-define = [{ value = "WIN32_LEAN_AND_MEAN", when = { os = "windows" } }]
+use = ["internal"]
 source = [
   "library/pkcs7.c",
   "library/x509.c",
@@ -92,17 +89,13 @@ deps = ["mbedcrypto"]
 [[lib]]
 name = "mbedcrypto"
 kinds = ["static"]
+use = ["internal"]
 include = [
-  "include",
-  "library",
-  { path = "3rdparty/everest/include", when = { everest = true } },
   { path = "3rdparty/everest/include/everest", when = { everest = true } },
   { path = "3rdparty/everest/include/everest/kremlib", when = { everest = true } },
   { path = "3rdparty/p256-m", when = { p256m = true } },
   { path = "3rdparty/p256-m/p256-m", when = { p256m = true } },
-  { path = "config", tree = "manifest" },
 ]
-define = [{ value = "WIN32_LEAN_AND_MEAN", when = { os = "windows" } }]
 source = [
   "library/aes.c",
   "library/aesni.c",

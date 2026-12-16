@@ -70,6 +70,10 @@ default = [
   { value = true },
 ]
 
+[config.examples]
+define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
+deps = ["zstd"]
+
 [[lib]]
 name = "zstd"
 kinds = ["static", "shared"]
@@ -130,57 +134,48 @@ deps = ["zstd"]
 
 [[example]]
 name = "simple_compression"
+use = ["examples"]
 source = ["examples/simple_compression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "simple_decompression"
+use = ["examples"]
 source = ["examples/simple_decompression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "multiple_simple_compression"
+use = ["examples"]
 source = ["examples/multiple_simple_compression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "dictionary_compression"
+use = ["examples"]
 source = ["examples/dictionary_compression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "dictionary_decompression"
+use = ["examples"]
 source = ["examples/dictionary_decompression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "streaming_compression"
+use = ["examples"]
 source = ["examples/streaming_compression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "streaming_decompression"
+use = ["examples"]
 source = ["examples/streaming_decompression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "multiple_streaming_compression"
+use = ["examples"]
 source = ["examples/multiple_streaming_compression.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [[example]]
 name = "streaming_memory_usage"
+use = ["examples"]
 source = ["examples/streaming_memory_usage.c"]
-define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
-deps = ["zstd"]
 
 [package.publish]
 include = [

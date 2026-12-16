@@ -83,14 +83,17 @@ default = false
 public = true
 define = "SPN_SDL_UDEV"
 
-[[lib]]
-name = "SDL2"
-kinds = ["static"]
+[config.internal]
 include = [
   { path = "config", tree = "manifest" },
   "include",
-  "src/video/khronos",
 ]
+
+[[lib]]
+name = "SDL2"
+kinds = ["static"]
+use = ["internal"]
+include = ["src/video/khronos"]
 source = [
   "src/*.c",
   "src/atomic/*.c",
@@ -224,10 +227,7 @@ system_deps = [
 [[lib]]
 name = "SDL2main"
 kinds = ["static"]
-include = [
-  { path = "config", tree = "manifest" },
-  "include",
-]
+use = ["internal"]
 source = [
   { path = "src/main/windows/*.c", when = { os = "windows" } },
   { path = "src/main/dummy/*.c", when = { os = { not = "windows" } } },

@@ -163,15 +163,18 @@ default = true
 type = "bool"
 default = true
 
-[[lib]]
-name = "curl"
-kinds = ["static"]
+[config.internal]
 include = ["lib", { path = "config", tree = "manifest" }]
 define = [
-  "BUILDING_LIBCURL",
   "HAVE_CONFIG_H",
   { value = "_GNU_SOURCE", when = { os = "linux" } },
 ]
+
+[[lib]]
+name = "curl"
+kinds = ["static"]
+use = ["internal"]
+define = ["BUILDING_LIBCURL"]
 source = [
   "lib/*.c",
   "lib/curlx/*.c",
@@ -187,11 +190,8 @@ system_deps = [
 
 [[bin]]
 name = "curl"
-include = ["lib", "src", { path = "config", tree = "manifest" }]
-define = [
-  "HAVE_CONFIG_H",
-  { value = "_GNU_SOURCE", when = { os = "linux" } },
-]
+use = ["internal"]
+include = ["src"]
 source = [
   "src/tool_*.c",
   "src/config2setopts.c",

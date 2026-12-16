@@ -6,9 +6,18 @@ version = "1.14.0"
 url = "https://github.com/ninja-build/ninja.git"
 commit = "b90f3587711b2171d2dafa8179fe013475558e8d"
 
+[config.windows]
+define = [
+  { value = "NOMINMAX", when = { os = "windows" } },
+  { value = "_CRT_SECURE_NO_WARNINGS", when = { abi = "msvc" } },
+  { value = "_WIN32_WINNT=0x0601", when = { os = "windows", abi = { not = "msvc" } } },
+  { value = "__USE_MINGW_ANSI_STDIO=1", when = { os = "windows", abi = { not = "msvc" } } },
+]
+
 [[lib]]
 name = "libninja"
 kinds = ["static"]
+use = ["windows"]
 source = [
   "src/build.cc",
   "src/build_log.cc",
@@ -49,13 +58,7 @@ source = [
   { path = "src/msvc_helper_main-win32.cc", when = { os = "windows" } },
   { path = "src/subprocess-win32.cc", when = { os = "windows" } },
 ]
-define = [
-  { value = "USE_PPOLL=1", when = { os = "linux" } },
-  { value = "NOMINMAX", when = { os = "windows" } },
-  { value = "_CRT_SECURE_NO_WARNINGS", when = { abi = "msvc" } },
-  { value = "_WIN32_WINNT=0x0601", when = { os = "windows", abi = { not = "msvc" } } },
-  { value = "__USE_MINGW_ANSI_STDIO=1", when = { os = "windows", abi = { not = "msvc" } } },
-]
+define = [{ value = "USE_PPOLL=1", when = { os = "linux" } }]
 cxx = { standard = "c++17" }
 
 [package.publish]
@@ -81,14 +84,9 @@ include = [
 
 [[bin]]
 name = "ninja"
+use = ["windows"]
 source = ["src/ninja.cc"]
 deps = ["libninja"]
-define = [
-  { value = "NOMINMAX", when = { os = "windows" } },
-  { value = "_CRT_SECURE_NO_WARNINGS", when = { abi = "msvc" } },
-  { value = "_WIN32_WINNT=0x0601", when = { os = "windows", abi = { not = "msvc" } } },
-  { value = "__USE_MINGW_ANSI_STDIO=1", when = { os = "windows", abi = { not = "msvc" } } },
-]
 cxx = { standard = "c++17" }
 
 [[example]]

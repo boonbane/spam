@@ -14,18 +14,44 @@ directx_headers = { version = "1.4.9", when = { os = { not = "windows" } } }
 [deps.tool]
 sp = "5.0.0"
 
+[config.llvm]
+include = [
+  "include/llvm/llvm_assert",
+  { path = "config", tree = "manifest" },
+]
+define = [
+  "MS_IMPLICIT_DISK_FILESYSTEM",
+  "__STDC_CONSTANT_MACROS",
+  "__STDC_FORMAT_MACROS",
+  "__STDC_LIMIT_MACROS",
+  { value = "_GNU_SOURCE", when = { os = "linux" } },
+]
+flags = [
+  { value = "-fms-extensions", when = { driver = { not = "msvc" } } },
+  { value = "-fno-strict-aliasing", when = { driver = { not = "msvc" } } },
+  { value = "/bigobj", when = { driver = "msvc" } },
+  { value = "/guard:cf", when = { driver = "msvc" } },
+  { value = "/Zc:sizedDealloc-", when = { driver = "msvc" } },
+  "-w",
+]
+
+[config.tblgen]
+include = [
+  { path = "config", tree = "manifest" },
+  "include",
+]
+source = ["lib/TableGen/*.cpp"]
+flags = [{ value = "-fms-extensions", when = { driver = { not = "msvc" } } }]
+deps = ["LLVMSupport"]
+
 [[tool]]
 name = "generate"
 source = [{ path = "tools/generate.c", tree = "manifest" }]
 
 [[tool]]
 name = "llvm-tblgen"
-include = [
-  { path = "config", tree = "manifest" },
-  "include",
-]
+use = ["tblgen"]
 source = [
-  "lib/TableGen/*.cpp",
   "utils/TableGen/AsmMatcherEmitter.cpp",
   "utils/TableGen/AsmWriterEmitter.cpp",
   "utils/TableGen/AsmWriterInst.cpp",
@@ -55,32 +81,19 @@ source = [
   "utils/TableGen/SubtargetEmitter.cpp",
   "utils/TableGen/TableGen.cpp",
 ]
-flags = [{ value = "-fms-extensions", when = { driver = { not = "msvc" } } }]
-deps = ["LLVMSupport"]
 cxx = { standard = "c++17", exceptions = true, rtti = true }
 
 [[tool]]
 name = "clang-tblgen"
-include = [
-  { path = "config", tree = "manifest" },
-  "include",
-]
-source = [
-  "lib/TableGen/*.cpp",
-  "tools/clang/utils/TableGen/*.cpp",
-]
-flags = [{ value = "-fms-extensions", when = { driver = { not = "msvc" } } }]
-deps = ["LLVMSupport"]
+use = ["tblgen"]
+source = ["tools/clang/utils/TableGen/*.cpp"]
 cxx = { standard = "c++17", exceptions = true, rtti = true }
 
 [[lib]]
 name = "LLVMSupport"
 kinds = ["static"]
-include = [
-  "include/llvm/llvm_assert",
-  { path = "config", tree = "manifest" },
-  "include",
-]
+use = ["llvm"]
+include = ["include"]
 source = [
   "lib/MSSupport/MSFileSystemImpl.cpp",
   "lib/Support/APFloat.cpp",
@@ -177,29 +190,13 @@ source = [
   "lib/Support/regmalloc.cpp",
   "lib/Support/regstrlcpy.c",
 ]
-define = [
-  "MS_IMPLICIT_DISK_FILESYSTEM",
-  "__STDC_CONSTANT_MACROS",
-  "__STDC_FORMAT_MACROS",
-  "__STDC_LIMIT_MACROS",
-  { value = "_GNU_SOURCE", when = { os = "linux" } },
-]
-flags = [
-  { value = "-fms-extensions", when = { driver = { not = "msvc" } } },
-  { value = "-fno-strict-aliasing", when = { driver = { not = "msvc" } } },
-  { value = "/bigobj", when = { driver = "msvc" } },
-  { value = "/guard:cf", when = { driver = "msvc" } },
-  { value = "/Zc:sizedDealloc-", when = { driver = "msvc" } },
-  "-w",
-]
 cxx = { standard = "c++17", exceptions = true, rtti = true }
 
 [[lib]]
 name = "dxcompiler"
 kinds = ["static"]
+use = ["llvm"]
 include = [
-  "include/llvm/llvm_assert",
-  { path = "config", tree = "manifest" },
   { path = "gen/include", tree = "manifest" },
   { path = "gen/tools/clang/include", tree = "manifest" },
   { path = "gen/lib/HLSL", tree = "manifest" },
@@ -486,21 +483,8 @@ source = [
 define = [
   "ENABLE_SPIRV_CODEGEN",
   "SUPPORT_QUERY_GIT_COMMIT_INFO",
-  "MS_IMPLICIT_DISK_FILESYSTEM",
   "CINDEX_LINKAGE=",
   "LIBCLANG_CC=",
-  "__STDC_CONSTANT_MACROS",
-  "__STDC_FORMAT_MACROS",
-  "__STDC_LIMIT_MACROS",
-  { value = "_GNU_SOURCE", when = { os = "linux" } },
-]
-flags = [
-  { value = "-fms-extensions", when = { driver = { not = "msvc" } } },
-  { value = "-fno-strict-aliasing", when = { driver = { not = "msvc" } } },
-  { value = "/bigobj", when = { driver = "msvc" } },
-  { value = "/guard:cf", when = { driver = "msvc" } },
-  { value = "/Zc:sizedDealloc-", when = { driver = "msvc" } },
-  "-w",
 ]
 deps = ["LLVMSupport"]
 cxx = { standard = "c++17", exceptions = true, rtti = true }

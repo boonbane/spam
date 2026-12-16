@@ -26,6 +26,11 @@ default = false
 public = true
 define = "Z_SOLO"
 
+[config.test]
+include = ["."]
+define = [{ value = "HAVE_UNISTD_H=1", when = { abi = { not = "msvc" } } }]
+deps = ["z"]
+
 [[lib]]
 name = "z"
 kinds = ["static", "shared"]
@@ -57,17 +62,13 @@ define = [
 
 [[test]]
 name = "example"
+use = ["test"]
 source = ["test/example.c"]
-include = ["."]
-define = [{ value = "HAVE_UNISTD_H=1", when = { abi = { not = "msvc" } } }]
-deps = ["z"]
 
 [[test]]
 name = "infcover"
+use = ["test"]
 source = [{ path = "test/infcover.c", when = { solo = false } }]
-include = ["."]
-define = [{ value = "HAVE_UNISTD_H=1", when = { abi = { not = "msvc" } } }]
-deps = ["z"]
 
 [[example]]
 name = "roundtrip"

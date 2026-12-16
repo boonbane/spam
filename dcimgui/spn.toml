@@ -56,7 +56,7 @@ deps = ["dcimgui"]
 [profile.default]
 options = { sdl3 = true, sdlgpu3 = true }
 
-[config.imgui]
+[profile.default.deps.imgui]
 options = { sdl3 = true, sdlgpu3 = true }
 
 [package.publish]

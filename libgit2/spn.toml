@@ -34,16 +34,25 @@ default = true
 public = true
 define = "GIT_STATIC"
 
+[config.pcre2]
+include = ["deps/pcre2"]
+define = [
+  "PCRE2_STATIC",
+  "PCRE2_EXPORT=",
+  "PCRE2_EXP_DECL=",
+  "PCRE2_EXP_DEFN=",
+]
+
 [[lib]]
 name = "git2"
 kinds = ["static"]
+use = ["pcre2"]
 include = [
   "src/libgit2",
   "src/util",
   "deps/reftable",
   "deps/xdiff",
   "deps/llhttp",
-  "deps/pcre2",
   "deps/zlib",
   { path = "config", tree = "manifest" },
   { path = "deps/winhttp", when = { os = "windows", abi = "gnu" } },
@@ -81,10 +90,6 @@ define = [
   "GIT_SHA256_BUILTIN",
   "GIT_HTTPPARSER_BUILTIN",
   "GIT_REGEX_BUILTIN",
-  "PCRE2_STATIC",
-  "PCRE2_EXPORT=",
-  "PCRE2_EXP_DECL=",
-  "PCRE2_EXP_DEFN=",
   "GIT_COMPRESSION_BUILTIN",
   "GIT_SSH",
   "GIT_SSH_EXEC",
@@ -101,7 +106,8 @@ deps = [
 [[lib]]
 name = "git2_pcre2"
 kinds = ["static"]
-include = ["deps/pcre2", { path = "config/pcre2", tree = "manifest" }]
+use = ["pcre2"]
+include = [{ path = "config/pcre2", tree = "manifest" }]
 source = [
   "deps/pcre2/pcre2_auto_possess.c",
   "deps/pcre2/pcre2_chartables.c",
@@ -137,10 +143,6 @@ source = [
 define = [
   "HAVE_CONFIG_H",
   "PCRE2_CODE_UNIT_WIDTH=8",
-  "PCRE2_STATIC",
-  "PCRE2_EXPORT=",
-  "PCRE2_EXP_DECL=",
-  "PCRE2_EXP_DEFN=",
   { value = "_CRT_SECURE_NO_WARNINGS", when = { abi = "msvc" } },
 ]
 

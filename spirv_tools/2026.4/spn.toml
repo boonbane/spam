@@ -38,6 +38,13 @@ spirv_headers = "=1.202609.0"
 [deps.tool]
 sp = "5.0.0"
 
+[config.exceptions]
+flags = [{ value = "/EHs", when = { driver = "msvc" } }]
+
+[config.cli]
+source = ["tools/io.cpp", "tools/util/flags.cpp"]
+deps = ["spirv_tools"]
+
 [[tool]]
 name = "generate"
 source = [{ path = "tools/generate.c", tree = "manifest" }]
@@ -45,6 +52,7 @@ source = [{ path = "tools/generate.c", tree = "manifest" }]
 [[lib]]
 name = "spirv_tools"
 kinds = ["static", "shared"]
+use = ["exceptions"]
 source = [
   "source/assembly_grammar.cpp",
   "source/binary.cpp",
@@ -73,124 +81,118 @@ source = [
   "source/util/*.cpp",
   "source/val/*.cpp",
 ]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
 system_deps = [{ lib = "rt", when = { os = "linux" } }]
 cxx = { standard = "c++17" }
 
 [[lib]]
 name = "spirv_tools_opt"
 kinds = ["static", "shared"]
+use = ["exceptions"]
 source = ["source/opt/*.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
 deps = ["spirv_tools"]
 cxx = { standard = "c++17" }
 
 [[lib]]
 name = "spirv_tools_link"
 kinds = ["static", "shared"]
+use = ["exceptions"]
 source = ["source/link/*.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
 deps = ["spirv_tools", "spirv_tools_opt"]
 cxx = { standard = "c++17" }
 
 [[lib]]
 name = "spirv_tools_lint"
 kinds = ["static", "shared"]
+use = ["exceptions"]
 source = ["source/lint/*.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
 deps = ["spirv_tools", "spirv_tools_opt"]
 cxx = { standard = "c++17" }
 
 [[lib]]
 name = "spirv_tools_diff"
 kinds = ["static", "shared"]
+use = ["exceptions"]
 source = ["source/diff/*.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
 deps = ["spirv_tools", "spirv_tools_opt"]
 cxx = { standard = "c++17" }
 
 [[lib]]
 name = "spirv_tools_reduce"
 kinds = ["static", "shared"]
+use = ["exceptions"]
 source = ["source/reduce/*.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
 deps = ["spirv_tools", "spirv_tools_opt"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-as"
-source = ["tools/as/as.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools"]
+use = ["exceptions", "cli"]
+source = ["tools/as/as.cpp"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-dis"
-source = ["tools/dis/dis.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools"]
+use = ["exceptions", "cli"]
+source = ["tools/dis/dis.cpp"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-val"
-source = ["tools/val/val.cpp", "tools/util/cli_consumer.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools"]
+use = ["exceptions", "cli"]
+source = ["tools/val/val.cpp", "tools/util/cli_consumer.cpp"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-opt"
-source = ["tools/opt/opt.cpp", "tools/util/cli_consumer.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools", "spirv_tools_opt"]
+use = ["exceptions", "cli"]
+source = ["tools/opt/opt.cpp", "tools/util/cli_consumer.cpp"]
+deps = ["spirv_tools_opt"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-cfg"
-source = ["tools/cfg/cfg.cpp", "tools/cfg/bin_to_dot.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools"]
+use = ["exceptions", "cli"]
+source = ["tools/cfg/cfg.cpp", "tools/cfg/bin_to_dot.cpp"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-link"
-source = ["tools/link/linker.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools", "spirv_tools_link"]
+use = ["exceptions", "cli"]
+source = ["tools/link/linker.cpp"]
+deps = ["spirv_tools_link"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-lint"
-source = ["tools/lint/lint.cpp", "tools/util/cli_consumer.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools", "spirv_tools_opt", "spirv_tools_lint"]
+use = ["exceptions", "cli"]
+source = ["tools/lint/lint.cpp", "tools/util/cli_consumer.cpp"]
+deps = ["spirv_tools_opt", "spirv_tools_lint"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-diff"
-source = ["tools/diff/diff.cpp", "tools/util/cli_consumer.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools", "spirv_tools_opt", "spirv_tools_diff"]
+use = ["exceptions", "cli"]
+source = ["tools/diff/diff.cpp", "tools/util/cli_consumer.cpp"]
+deps = ["spirv_tools_opt", "spirv_tools_diff"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-reduce"
-source = ["tools/reduce/reduce.cpp", "tools/util/cli_consumer.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools", "spirv_tools_reduce"]
+use = ["exceptions", "cli"]
+source = ["tools/reduce/reduce.cpp", "tools/util/cli_consumer.cpp"]
+deps = ["spirv_tools_reduce"]
 cxx = { standard = "c++17" }
 
 [[bin]]
 name = "spirv-objdump"
-source = ["tools/objdump/objdump.cpp", "tools/objdump/extract_source.cpp", "tools/util/cli_consumer.cpp", "tools/io.cpp", "tools/util/flags.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
-deps = ["spirv_tools"]
+use = ["exceptions", "cli"]
+source = ["tools/objdump/objdump.cpp", "tools/objdump/extract_source.cpp", "tools/util/cli_consumer.cpp"]
 cxx = { standard = "c++17" }
 
 [[example]]
 name = "cpp_interface"
+use = ["exceptions"]
 source = ["examples/cpp-interface/main.cpp"]
-flags = [{ value = "/EHs", when = { driver = "msvc" } }]
 deps = ["spirv_tools_opt"]
 cxx = { standard = "c++17" }
 

@@ -31,6 +31,16 @@ libxinerama = { version = "1.1.6", when = { os = "linux", x11 = true } }
 type = "bool"
 default = [{ value = true, when = { os = "linux" } }, { value = false }]
 
+[config.examples]
+include = ["deps"]
+deps = ["glfw"]
+
+[config.math]
+define = [
+  { value = "_DEFAULT_SOURCE", when = { os = "linux" } },
+  { value = "_USE_MATH_DEFINES", when = { os = "windows" } },
+]
+
 [[lib]]
 name = "glfw"
 kinds = ["static", "shared"]
@@ -97,39 +107,23 @@ deps = ["glfw"]
 
 [[example]]
 name = "triangle"
+use = ["examples"]
 source = ["examples/triangle-opengl.c"]
-include = ["deps"]
-deps = ["glfw"]
 
 [[example]]
 name = "gears"
+use = ["examples", "math"]
 source = ["examples/gears.c"]
-include = ["deps"]
-define = [
-  { value = "_DEFAULT_SOURCE", when = { os = "linux" } },
-  { value = "_USE_MATH_DEFINES", when = { os = "windows" } },
-]
-deps = ["glfw"]
 
 [[example]]
 name = "boing"
+use = ["examples", "math"]
 source = ["examples/boing.c"]
-include = ["deps"]
-define = [
-  { value = "_DEFAULT_SOURCE", when = { os = "linux" } },
-  { value = "_USE_MATH_DEFINES", when = { os = "windows" } },
-]
-deps = ["glfw"]
 
 [[example]]
 name = "wave"
+use = ["examples", "math"]
 source = ["examples/wave.c"]
-include = ["deps"]
-define = [
-  { value = "_DEFAULT_SOURCE", when = { os = "linux" } },
-  { value = "_USE_MATH_DEFINES", when = { os = "windows" } },
-]
-deps = ["glfw"]
 
 [profile.default]
 libc = { value = "shared", when = { os = "linux" } }
