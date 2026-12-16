@@ -1,0 +1,142 @@
+[package]
+name = "libwebp"
+version = "1.6.0"
+author = "webmproject"
+maintainer = "tspader"
+include = [".", "src"]
+define = [
+  { value = "WEBP_USE_THREAD", when = { os = { not = "wasi" } } },
+  { value = "WEBP_HAVE_SSE41", when = { arch = "x86_64" } },
+  { value = "WEBP_HAVE_AVX2", when = { arch = "x86_64" } },
+  { value = "_CRT_SECURE_NO_WARNINGS", when = { abi = "msvc" } },
+]
+system_deps = [
+  { lib = "m", when = { os = "linux" } },
+  { lib = "pthread", when = { os = "linux" } },
+]
+
+[package.upstream]
+url = "https://github.com/webmproject/libwebp.git"
+commit = "4fa21912338357f89e4fd51cf2368325b59e9bd9"
+
+[config.imageio]
+source = ["imageio/*.c"]
+define = [{ value = "HAVE_WINCODEC_H", when = { os = "windows" } }]
+system_deps = [
+  { lib = "ole32", when = { os = "windows" } },
+  { lib = "shlwapi", when = { os = "windows" } },
+  { lib = "windowscodecs", when = { os = "windows" } },
+]
+deps = ["webp", "webpdemux"]
+
+[[lib]]
+name = "sharpyuv"
+kinds = ["static"]
+source = ["sharpyuv/*.c"]
+
+[[lib]]
+name = "webp_sse41"
+kinds = ["static"]
+source = ["src/dsp/*_sse41.c"]
+flags = [{ value = "-msse4.1", when = { arch = "x86_64", driver = { not = "msvc" } } }]
+
+[[lib]]
+name = "webp_avx2"
+kinds = ["static"]
+source = ["src/dsp/*_avx2.c"]
+flags = [{ value = "-mavx2", when = { arch = "x86_64", driver = { not = "msvc" } } }]
+
+[[lib]]
+name = "webp"
+kinds = ["static"]
+source = [
+  "src/dec/*.c",
+  "src/enc/*.c",
+  "src/utils/*.c",
+  "src/dsp/alpha_processing.c",
+  "src/dsp/cost.c",
+  "src/dsp/cpu.c",
+  "src/dsp/dec.c",
+  "src/dsp/dec_clip_tables.c",
+  "src/dsp/enc.c",
+  "src/dsp/filters.c",
+  "src/dsp/lossless.c",
+  "src/dsp/lossless_enc.c",
+  "src/dsp/rescaler.c",
+  "src/dsp/ssim.c",
+  "src/dsp/upsampling.c",
+  "src/dsp/yuv.c",
+  "src/dsp/*_neon.c",
+  "src/dsp/*_sse2.c",
+]
+deps = ["sharpyuv", "webp_sse41", "webp_avx2"]
+
+[[lib]]
+name = "webpdemux"
+kinds = ["static"]
+source = ["src/demux/*.c"]
+deps = ["webp"]
+
+[[lib]]
+name = "webpmux"
+kinds = ["static"]
+source = ["src/mux/*.c"]
+deps = ["webp"]
+
+[[example]]
+name = "cwebp"
+use = ["imageio"]
+source = ["examples/cwebp.c", "examples/example_util.c"]
+
+[[example]]
+name = "dwebp"
+use = ["imageio"]
+source = ["examples/dwebp.c", "examples/example_util.c"]
+
+[[example]]
+name = "img2webp"
+use = ["imageio"]
+source = ["examples/img2webp.c", "examples/example_util.c"]
+deps = ["webpmux"]
+
+[[example]]
+name = "webpmux"
+source = ["examples/webpmux.c", "examples/example_util.c", "imageio/imageio_util.c"]
+deps = ["webp", "webpmux"]
+
+[[example]]
+name = "webpinfo"
+source = ["examples/webpinfo.c", "examples/example_util.c", "imageio/imageio_util.c"]
+deps = ["webp"]
+
+[[example]]
+name = "anim_diff"
+source = ["examples/anim_diff.c", "examples/anim_util.c", "examples/example_util.c", "examples/gifdec.c", "imageio/imageio_util.c"]
+deps = ["webp", "webpdemux"]
+
+[[example]]
+name = "anim_dump"
+use = ["imageio"]
+source = ["examples/anim_dump.c", "examples/anim_util.c", "examples/example_util.c", "examples/gifdec.c"]
+
+[[example]]
+name = "get_disto"
+use = ["imageio"]
+source = ["extras/get_disto.c"]
+
+[[example]]
+name = "webp_quality"
+use = ["imageio"]
+source = ["extras/webp_quality.c", "extras/extras.c", "extras/quality_estimate.c", "extras/sharpyuv_risk_table.c"]
+
+[package.publish]
+include = [
+  { from = "src/webp/decode.h", to = "webp" },
+  { from = "src/webp/demux.h", to = "webp" },
+  { from = "src/webp/encode.h", to = "webp" },
+  { from = "src/webp/mux.h", to = "webp" },
+  { from = "src/webp/mux_types.h", to = "webp" },
+  { from = "src/webp/types.h", to = "webp" },
+  { from = "sharpyuv/sharpyuv.h", to = "sharpyuv" },
+  { from = "sharpyuv/sharpyuv_csp.h", to = "sharpyuv" },
+]
