@@ -161,78 +161,93 @@ flags = [{ value = "-fvisibility=hidden", when = { os = { not = "windows" } } }]
 
 [[test]]
 name = "test_block_header"
-source = [{ path = "tests/test_block_header.c", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = ["tests/test_block_header.c"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_filter_flags"
-source = [{ path = "tests/test_filter_flags.c", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = ["tests/test_filter_flags.c"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_filter_str"
-source = [{ path = "tests/test_filter_str.c", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = ["tests/test_filter_str.c"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_hardware"
-source = [{ path = "tests/test_hardware.c", when = { threads = true } }]
+when = { threads = true }
+source = ["tests/test_hardware.c"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_index_hash"
-source = [{ path = "tests/test_index_hash.c", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = ["tests/test_index_hash.c"]
 include = ["src/liblzma"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_microlzma"
-source = [{ path = "tests/test_microlzma.c", when = { encoders = true } }]
+when = { encoders = true }
+source = ["tests/test_microlzma.c"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_stream_buffer_encode"
-source = [{ path = "tests/test_stream_buffer_encode.c", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = ["tests/test_stream_buffer_encode.c"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_stream_flags"
-source = [{ path = "tests/test_stream_flags.c", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = ["tests/test_stream_flags.c"]
 deps = ["lzma"]
 
 [[test]]
 name = "test_vli"
-source = [{ path = "tests/test_vli.c", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = ["tests/test_vli.c"]
 deps = ["lzma"]
 
 [[example]]
 name = "roundtrip"
-source = [{ path = "example/roundtrip.c", tree = "manifest", when = { encoders = true, decoders = true } }]
+when = { encoders = true, decoders = true }
+source = [{ path = "example/roundtrip.c", tree = "manifest" }]
 deps = ["lzma"]
 
 [[example]]
 name = "01_compress_easy"
-source = [{ path = "doc/examples/01_compress_easy.c", when = { encoders = true, os = { not = "windows" } } }]
+when = { encoders = true, os = { not = "windows" } }
+source = ["doc/examples/01_compress_easy.c"]
 deps = ["lzma"]
 
 [[example]]
 name = "02_decompress"
-source = [{ path = "doc/examples/02_decompress.c", when = { decoders = true, os = { not = "windows" } } }]
+when = { decoders = true, os = { not = "windows" } }
+source = ["doc/examples/02_decompress.c"]
 deps = ["lzma"]
 
 [[example]]
 name = "03_compress_custom"
-source = [{ path = "doc/examples/03_compress_custom.c", when = { encoders = true, os = { not = "windows" } } }]
+when = { encoders = true, os = { not = "windows" } }
+source = ["doc/examples/03_compress_custom.c"]
 deps = ["lzma"]
 
 [[example]]
 name = "04_compress_easy_mt"
-source = [{ path = "doc/examples/04_compress_easy_mt.c", when = { encoders = true, threads = true, os = { not = "windows" } } }]
+when = { encoders = true, threads = true, os = { not = "windows" } }
+source = ["doc/examples/04_compress_easy_mt.c"]
 deps = ["lzma"]
 
 [[example]]
 name = "11_file_info"
-source = [{ path = "doc/examples/11_file_info.c", when = { decoders = true } }]
+when = { decoders = true }
+source = ["doc/examples/11_file_info.c"]
 deps = ["lzma"]
 
 [package.publish]

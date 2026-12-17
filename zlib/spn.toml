@@ -68,11 +68,13 @@ source = ["test/example.c"]
 [[test]]
 name = "infcover"
 use = ["test"]
-source = [{ path = "test/infcover.c", when = { solo = false } }]
+when = { solo = false }
+source = ["test/infcover.c"]
 
 [[example]]
 name = "roundtrip"
-source = [{ path = "example/roundtrip.c", tree = "manifest", when = { solo = false } }]
+when = { solo = false }
+source = [{ path = "example/roundtrip.c", tree = "manifest" }]
 deps = ["z"]
 
 [[example]]
@@ -86,41 +88,45 @@ source = ["examples/enough.c"]
 
 [[example]]
 name = "fitblk"
-source = [{ path = "examples/fitblk.c", when = { solo = false } }]
+when = { solo = false }
+source = ["examples/fitblk.c"]
 deps = ["z"]
 
 [[example]]
 name = "gun"
-source = [
-  { path = "examples/gun.c", when = { os = "linux", solo = false } },
-  { path = "examples/gun.c", when = { os = "macos", solo = false } },
-]
+when = { os = { not = "windows" }, solo = false }
+source = ["examples/gun.c"]
 define = [{ value = "_DEFAULT_SOURCE", when = { os = "linux" } }]
 deps = ["z"]
 
 [[example]]
 name = "gzappend"
-source = [{ path = "examples/gzappend.c", when = { abi = { not = "msvc" }, solo = false } }]
+when = { abi = { not = "msvc" }, solo = false }
+source = ["examples/gzappend.c"]
 deps = ["z"]
 
 [[example]]
 name = "gzjoin"
-source = [{ path = "examples/gzjoin.c", when = { abi = { not = "msvc" }, solo = false } }]
+when = { abi = { not = "msvc" }, solo = false }
+source = ["examples/gzjoin.c"]
 deps = ["z"]
 
 [[example]]
 name = "gznorm"
-source = [{ path = "examples/gznorm.c", when = { solo = false } }]
+when = { solo = false }
+source = ["examples/gznorm.c"]
 deps = ["z"]
 
 [[example]]
 name = "zpipe"
-source = [{ path = "examples/zpipe.c", when = { solo = false } }]
+when = { solo = false }
+source = ["examples/zpipe.c"]
 deps = ["z"]
 
 [[example]]
 name = "zran"
-source = [{ path = "examples/zran.c", when = { abi = { not = "msvc" }, solo = false } }]
+when = { abi = { not = "msvc" }, solo = false }
+source = ["examples/zran.c"]
 define = ["TEST", { value = "_DEFAULT_SOURCE", when = { os = { not = "windows" } } }]
 deps = ["z"]
 

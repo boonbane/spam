@@ -14,7 +14,8 @@ source = [{ path = "example/layout.c", tree = "manifest" }]
 
 [[example]]
 name = "terminal"
-source = [{ path = "examples/terminal-example/main.c", when = { abi = { not = "msvc" } } }]
+when = { abi = { not = "msvc" } }
+source = ["examples/terminal-example/main.c"]
 
 [[example]]
 name = "cpp"

@@ -749,27 +749,32 @@ deps = ["ssl"]
 
 [[example]]
 name = "saccept"
-source = [{ path = "demos/bio/saccept.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/bio/saccept.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "sconnect"
-source = [{ path = "demos/bio/sconnect.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/bio/sconnect.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "server-arg"
-source = [{ path = "demos/bio/server-arg.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/bio/server-arg.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "server-cmod"
-source = [{ path = "demos/bio/server-cmod.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/bio/server-cmod.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "server-conf"
-source = [{ path = "demos/bio/server-conf.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/bio/server-conf.c"]
 deps = ["ssl"]
 
 [[example]]
@@ -861,13 +866,15 @@ deps = ["crypto"]
 
 [[example]]
 name = "dtlsecho"
-source = [{ path = "demos/dtlsecho/main.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/dtlsecho/main.c"]
 flags = ["-Wno-date-time"]
 deps = ["ssl"]
 
 [[example]]
 name = "dtlslistenerecho"
-source = [{ path = "demos/dtlslistenerecho/main.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/dtlslistenerecho/main.c"]
 deps = ["ssl"]
 
 [[example]]
@@ -887,42 +894,50 @@ deps = ["crypto"]
 
 [[example]]
 name = "quic-client-block"
-source = [{ path = "demos/guide/quic-client-block.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/quic-client-block.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "quic-client-non-block"
-source = [{ path = "demos/guide/quic-client-non-block.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/quic-client-non-block.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "quic-multi-stream"
-source = [{ path = "demos/guide/quic-multi-stream.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/quic-multi-stream.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "quic-server-block"
-source = [{ path = "demos/guide/quic-server-block.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/quic-server-block.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "quic-server-non-block"
-source = [{ path = "demos/guide/quic-server-non-block.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/quic-server-non-block.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "tls-client-block"
-source = [{ path = "demos/guide/tls-client-block.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/tls-client-block.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "tls-client-non-block"
-source = [{ path = "demos/guide/tls-client-non-block.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/tls-client-non-block.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "tls-server-block"
-source = [{ path = "demos/guide/tls-server-block.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/guide/tls-server-block.c"]
 deps = ["ssl"]
 
 [[example]]
@@ -1027,12 +1042,14 @@ deps = ["crypto"]
 
 [[example]]
 name = "quic-server-ssl-poll-http"
-source = [{ path = "demos/quic/poll-server/quic-server-ssl-poll-http.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/quic/poll-server/quic-server-ssl-poll-http.c"]
 deps = ["ssl"]
 
 [[example]]
 name = "quic-server"
-source = [{ path = "demos/quic/server/server.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/quic/server/server.c"]
 deps = ["ssl"]
 
 [[example]]
@@ -1087,13 +1104,15 @@ deps = ["crypto"]
 
 [[example]]
 name = "echecho"
-source = [{ path = "demos/sslecho/echecho.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/sslecho/echecho.c"]
 flags = ["-Wno-date-time"]
 deps = ["ssl"]
 
 [[example]]
 name = "sslecho"
-source = [{ path = "demos/sslecho/main.c", when = { os = { not = "windows" } } }]
+when = { os = { not = "windows" } }
+source = ["demos/sslecho/main.c"]
 flags = ["-Wno-date-time"]
 deps = ["ssl"]
 
