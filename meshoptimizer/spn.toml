@@ -29,21 +29,7 @@ flags = [{ value = "-fvisibility=hidden", when = { os = { not = "windows" } } }]
 [[bin]]
 name = "gltfpack"
 source = [
-  "gltf/animation.cpp",
-  "gltf/encodebasis.cpp",
-  "gltf/encodewebp.cpp",
-  "gltf/fileio.cpp",
-  "gltf/gltfpack.cpp",
-  "gltf/image.cpp",
-  "gltf/json.cpp",
-  "gltf/material.cpp",
-  "gltf/mesh.cpp",
-  "gltf/node.cpp",
-  "gltf/parsegltf.cpp",
-  "gltf/parselib.cpp",
-  "gltf/parseobj.cpp",
-  "gltf/stream.cpp",
-  "gltf/write.cpp",
+  { path = "gltf/*.cpp", exclude = ["gltf/wasistubs.cpp"] },
 ]
 define = [
   { value = "WITH_BASISU", when = { textures = true, os = { not = "wasi" } } },

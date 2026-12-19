@@ -3,8 +3,87 @@ name = "curl"
 version = "8.19.0"
 author = "curl"
 maintainer = "tspader"
+use = ["common", "windows", "posix", "macos_idn"]
+system_deps = [{ lib = "pthread", when = { os = "linux" } }]
+
+[package.upstream]
+url = "https://github.com/curl/curl.git"
+commit = "8c908d2d0a6d32abdedda2c52e90bd56ec76c24d"
+
+[package.publish]
+include = [
+  { from = "include/curl/*.h", to = "curl" },
+]
+define = ["CURL_STATICLIB"]
+
+[deps.package]
+mbedtls = { version = "3.6.7", when = { tls = true, os = { not = "windows" } } }
+
+[options]
+tls = { type = "bool", default = true }
+idn = { type = "bool", default = false }
+ftp = { type = "bool", default = true }
+file = { type = "bool", default = true }
+dict = { type = "bool", default = true }
+gopher = { type = "bool", default = true }
+imap = { type = "bool", default = true }
+pop3 = { type = "bool", default = true }
+smtp = { type = "bool", default = true }
+telnet = { type = "bool", default = true }
+tftp = { type = "bool", default = true }
+mqtt = { type = "bool", default = true }
+rtsp = { type = "bool", default = true }
+smb = { type = "bool", default = true }
+ipfs = { type = "bool", default = true }
+websockets = { type = "bool", default = true }
+proxy = { type = "bool", default = true }
+cookies = { type = "bool", default = true }
+doh = { type = "bool", default = true }
+hsts = { type = "bool", default = true }
+altsvc = { type = "bool", default = true }
+netrc = { type = "bool", default = true }
+mime = { type = "bool", default = true }
+verbose_strings = { type = "bool", default = true }
+
+[[lib]]
+name = "curl"
+kinds = ["static"]
+use = ["internal"]
+define = ["BUILDING_LIBCURL"]
+source = [
+  "lib/*.c",
+  "lib/curlx/*.c",
+  "lib/vauth/*.c",
+  "lib/vtls/*.c",
+  "lib/vquic/*.c",
+  "lib/vssh/*.c",
+]
+system_deps = [
+  { framework = "SystemConfiguration" },
+  { framework = "CoreFoundation" },
+]
+
+[[bin]]
+name = "curl"
+use = ["internal"]
+include = ["src"]
+source = [
+  "src/tool_*.c",
+  "src/config2setopts.c",
+  "src/slist_wc.c",
+  "src/terminal.c",
+  "src/var.c",
+  "src/toolx/tool_time.c",
+]
+deps = ["curl"]
+
+[[example]]
+name = "get"
+source = [{ path = "example/get.c", tree = "manifest" }]
+deps = ["curl"]
+
+[config.common]
 include = ["include"]
-use = ["windows", "posix", "macos_idn"]
 define = [
   "USE_IPV6",
   "CURL_DISABLE_LDAP",
@@ -34,116 +113,6 @@ define = [
   { value = "CURL_DISABLE_FORM_API", when = { mime = false } },
   { value = "CURL_DISABLE_VERBOSE_STRINGS", when = { verbose_strings = false } },
 ]
-system_deps = [{ lib = "pthread", when = { os = "linux" } }]
-
-[package.upstream]
-url = "https://github.com/curl/curl.git"
-commit = "8c908d2d0a6d32abdedda2c52e90bd56ec76c24d"
-
-[package.publish]
-include = [
-  { from = "include/curl/*.h", to = "curl" },
-]
-define = ["CURL_STATICLIB"]
-
-[deps.package]
-mbedtls = { version = "3.6.7", when = { tls = true, os = { not = "windows" } } }
-
-[options.tls]
-type = "bool"
-default = true
-
-[options.idn]
-type = "bool"
-default = false
-
-[options.ftp]
-type = "bool"
-default = true
-
-[options.file]
-type = "bool"
-default = true
-
-[options.dict]
-type = "bool"
-default = true
-
-[options.gopher]
-type = "bool"
-default = true
-
-[options.imap]
-type = "bool"
-default = true
-
-[options.pop3]
-type = "bool"
-default = true
-
-[options.smtp]
-type = "bool"
-default = true
-
-[options.telnet]
-type = "bool"
-default = true
-
-[options.tftp]
-type = "bool"
-default = true
-
-[options.mqtt]
-type = "bool"
-default = true
-
-[options.rtsp]
-type = "bool"
-default = true
-
-[options.smb]
-type = "bool"
-default = true
-
-[options.ipfs]
-type = "bool"
-default = true
-
-[options.websockets]
-type = "bool"
-default = true
-
-[options.proxy]
-type = "bool"
-default = true
-
-[options.cookies]
-type = "bool"
-default = true
-
-[options.doh]
-type = "bool"
-default = true
-
-[options.hsts]
-type = "bool"
-default = true
-
-[options.altsvc]
-type = "bool"
-default = true
-
-[options.netrc]
-type = "bool"
-default = true
-
-[options.mime]
-type = "bool"
-default = true
-
-[options.verbose_strings]
-type = "bool"
-default = true
 
 [config.windows]
 when = { os = "windows" }
@@ -182,40 +151,3 @@ define = [
   "HAVE_CONFIG_H",
   { value = "_GNU_SOURCE", when = { os = "linux" } },
 ]
-
-[[lib]]
-name = "curl"
-kinds = ["static"]
-use = ["internal"]
-define = ["BUILDING_LIBCURL"]
-source = [
-  "lib/*.c",
-  "lib/curlx/*.c",
-  "lib/vauth/*.c",
-  "lib/vtls/*.c",
-  "lib/vquic/*.c",
-  "lib/vssh/*.c",
-]
-system_deps = [
-  { framework = "SystemConfiguration" },
-  { framework = "CoreFoundation" },
-]
-
-[[bin]]
-name = "curl"
-use = ["internal"]
-include = ["src"]
-source = [
-  "src/tool_*.c",
-  "src/config2setopts.c",
-  "src/slist_wc.c",
-  "src/terminal.c",
-  "src/var.c",
-  "src/toolx/tool_time.c",
-]
-deps = ["curl"]
-
-[[example]]
-name = "get"
-source = [{ path = "example/get.c", tree = "manifest" }]
-deps = ["curl"]

@@ -53,21 +53,7 @@ source = [
   "src/dec/*.c",
   "src/enc/*.c",
   "src/utils/*.c",
-  "src/dsp/alpha_processing.c",
-  "src/dsp/cost.c",
-  "src/dsp/cpu.c",
-  "src/dsp/dec.c",
-  "src/dsp/dec_clip_tables.c",
-  "src/dsp/enc.c",
-  "src/dsp/filters.c",
-  "src/dsp/lossless.c",
-  "src/dsp/lossless_enc.c",
-  "src/dsp/rescaler.c",
-  "src/dsp/ssim.c",
-  "src/dsp/upsampling.c",
-  "src/dsp/yuv.c",
-  "src/dsp/*_neon.c",
-  "src/dsp/*_sse2.c",
+  { path = "src/dsp/*.c", exclude = ["src/dsp/*_{avx2,mips32,mips_dsp_r2,msa,sse41}.c"] },
 ]
 deps = ["sharpyuv", "webp_sse41", "webp_avx2"]
 
